@@ -1,0 +1,80 @@
+{
+    "run_name": "full",
+    "started_at_utc": "20260726T191248Z",
+    "git_commit": "f764450dcd507c4c89239858edcd79a635fbd332",
+    "configuration_version": "1.0.0",
+    "parameter_configuration_version": "4.1.0",
+    "evaluation_config_sha256": "8209dfa415b9f777f2bb7da8804e4f32aa5cadc7b731321fb06ee6b4b0a7d423",
+    "parameter_config_sha256": "1edec2ba94de4e1977274b920dac6593fbd54741cbff884655f9bef14a1989df",
+    "python_version": "3.13.12",
+    "torch_version": "2.13.0+cpu",
+    "torchvision_version": "0.28.0+cpu",
+    "pandas_version": "3.0.5",
+    "device": "cpu",
+    "gpu": null,
+    "sample_count": 6000,
+    "condition_count": 81,
+    "model_count": 3,
+    "expected_prediction_rows": 1458000,
+    "limit_per_class": null,
+    "class_names": [
+        "airplane",
+        "automobile",
+        "bird",
+        "cat",
+        "deer",
+        "dog",
+        "frog",
+        "horse",
+        "ship",
+        "truck"
+    ],
+    "preprocessing": {
+        "image_size": [
+            224,
+            224
+        ],
+        "resize_filter": "bilinear",
+        "normalization_mean": [
+            0.485,
+            0.456,
+            0.406
+        ],
+        "normalization_std": [
+            0.229,
+            0.224,
+            0.225
+        ]
+    },
+    "models": {
+        "resnet18": {
+            "model_id": "resnet18",
+            "architecture": "resnet18",
+            "checkpoint": "models\\resnet18\\resnet18_cifar10.pth",
+            "checkpoint_sha256": "28ee4cd7f9a03045f66157a1d5507493fbc342024d98100b53faedcd9f915543",
+            "best_epoch": 14,
+            "best_validation_accuracy": 0.965
+        },
+        "mobilenet_v3_large": {
+            "model_id": "mobilenet_v3_large",
+            "architecture": "mobilenet_v3_large",
+            "checkpoint": "models\\mobilenet_v3_large\\mobilenet_v3_large_cifar10.pth",
+            "checkpoint_sha256": "66506142eb6e430ab17929928812fe8ec09104d73de8e815f96b8024cb6eff60",
+            "best_epoch": 17,
+            "best_validation_accuracy": 0.9623333333333334
+        },
+        "efficientnet_b0": {
+            "model_id": "efficientnet_b0",
+            "architecture": "efficientnet_b0",
+            "checkpoint": "models\\efficientnet_b0\\efficientnet_b0_cifar10.pth",
+            "checkpoint_sha256": "a234b9d34c3fd4aa8aa127055776a90a85fb406aacd68328f24a1c0fbd23f49c",
+            "best_epoch": 18,
+            "best_validation_accuracy": 0.9741666666666666
+        }
+    },
+    "finished_at_utc": "20260726T194511Z",
+    "completed_partitions_this_run": 21,
+    "skipped_partitions_this_run": 222,
+    "errors": 0,
+    "condition_metrics": "results\\degradation_evaluation\\runs\\full\\metrics\\condition_metrics.csv"
+}

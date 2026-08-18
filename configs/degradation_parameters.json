@@ -1,0 +1,1357 @@
+{
+  "configuration": {
+    "name": "image_degradation_parameters",
+    "configuration_version": "4.1.0",
+    "description": "Parameter definitions, sweeps, and severity interpolation ranges for independent image degradations."
+  },
+  "degradations": {
+    "gaussian_blur": {
+      "enabled": true,
+      "baseline": {
+        "sigma_px": 2.0
+      },
+      "sweeps": {
+        "sigma_px": [
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0,
+          64.0,
+          100.0
+        ]
+      },
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "sigma_px": 0.0
+        },
+        "end_parameters": {
+          "sigma_px": 100.0
+        },
+        "interpolation": {
+          "sigma_px": "linear"
+        }
+      }
+    },
+    "motion_blur": {
+      "enabled": true,
+      "baseline": {
+        "length_px": 15.0,
+        "angle_deg": 0.0,
+        "kernel_width_px": 1.0
+      },
+      "sweeps": {
+        "length_px": [
+          3.0,
+          7.0,
+          15.0,
+          30.0,
+          60.0,
+          100.0,
+          150.0
+        ],
+        "angle_deg": [
+          0.0,
+          30.0,
+          60.0,
+          90.0,
+          135.0
+        ],
+        "kernel_width_px": [
+          1.0,
+          2.0,
+          3.0,
+          5.0,
+          9.0,
+          15.0,
+          25.0
+        ]
+      },
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "length_px": 1.0,
+          "angle_deg": 30.0,
+          "kernel_width_px": 1.0
+        },
+        "end_parameters": {
+          "length_px": 150.0,
+          "angle_deg": 30.0,
+          "kernel_width_px": 25.0
+        },
+        "interpolation": {
+          "length_px": "logarithmic",
+          "angle_deg": "fixed",
+          "kernel_width_px": "logarithmic"
+        }
+      }
+    },
+    "zoom_blur": {
+      "enabled": true,
+      "baseline": {
+        "zoom_factor": 1.15,
+        "samples": 20,
+        "center": null
+      },
+      "sweeps": {
+        "zoom_factor": [
+          1.02,
+          1.05,
+          1.1,
+          1.2,
+          1.4,
+          1.8,
+          2.5,
+          4.0
+        ]
+      },
+      "fixed_parameters": [
+        "samples",
+        "center"
+      ],
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "zoom_factor": 1.0,
+          "samples": 20,
+          "center": null
+        },
+        "end_parameters": {
+          "zoom_factor": 4.0,
+          "samples": 20,
+          "center": null
+        },
+        "interpolation": {
+          "zoom_factor": "linear",
+          "samples": "fixed",
+          "center": "fixed"
+        }
+      }
+    },
+    "glass_blur": {
+      "enabled": true,
+      "baseline": {
+        "displacement_px": 3,
+        "swap_passes": 2,
+        "preblur_sigma_px": 1.0,
+        "postblur_sigma_px": 0.7
+      },
+      "sweeps": {
+        "displacement_px": [
+          1,
+          2,
+          3,
+          5,
+          8,
+          12,
+          20,
+          32
+        ],
+        "swap_passes": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10
+        ],
+        "preblur_sigma_px": [
+          0.0,
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          12.0
+        ],
+        "postblur_sigma_px": [
+          0.0,
+          0.3,
+          0.7,
+          1.5,
+          3.0,
+          5.0,
+          8.0
+        ]
+      },
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "displacement_px": 1,
+          "swap_passes": 1,
+          "preblur_sigma_px": 0.2,
+          "postblur_sigma_px": 0.2
+        },
+        "end_parameters": {
+          "displacement_px": 32,
+          "swap_passes": 10,
+          "preblur_sigma_px": 12.0,
+          "postblur_sigma_px": 8.0
+        },
+        "interpolation": {
+          "displacement_px": "logarithmic",
+          "swap_passes": "linear",
+          "preblur_sigma_px": "logarithmic",
+          "postblur_sigma_px": "logarithmic"
+        }
+      }
+    },
+    "poisson_noise": {
+      "enabled": true,
+      "baseline": {
+        "peak_photons": 30.0
+      },
+      "sweeps": {
+        "peak_photons": [
+          500.0,
+          100.0,
+          30.0,
+          10.0,
+          5.0,
+          2.0,
+          1.0,
+          0.5,
+          0.2
+        ]
+      },
+      "sweep_order_note": "Lower peak_photons produces stronger noise.",
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "peak_photons": 500.0
+        },
+        "end_parameters": {
+          "peak_photons": 0.2
+        },
+        "interpolation": {
+          "peak_photons": "logarithmic"
+        }
+      }
+    },
+    "defective_sensor": {
+      "enabled": true,
+      "baseline": {
+        "dead_pixel_rate": 0.002,
+        "hot_pixel_rate": 0.002,
+        "stuck_pixel_rate": 0.001,
+        "row_defect_rate": 0.0,
+        "column_defect_rate": 0.0,
+        "hot_pixel_intensity": 1.0,
+        "dark_current_strength": 0.0,
+        "exposure_scale": 1.0,
+        "temperature_scale": 1.0,
+        "profile_seed": 20260725
+      },
+      "sweeps": {
+        "dead_pixel_rate": [
+          0.0,
+          0.001,
+          0.005,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.3
+        ],
+        "hot_pixel_rate": [
+          0.0,
+          0.001,
+          0.005,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.3
+        ],
+        "stuck_pixel_rate": [
+          0.0,
+          0.001,
+          0.005,
+          0.02,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "row_defect_rate": [
+          0.0,
+          0.005,
+          0.02,
+          0.05,
+          0.1,
+          0.18
+        ],
+        "column_defect_rate": [
+          0.0,
+          0.005,
+          0.02,
+          0.05,
+          0.1,
+          0.18
+        ],
+        "hot_pixel_intensity": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "dark_current_strength": [
+          0.0,
+          5.0,
+          15.0,
+          30.0,
+          60.0,
+          120.0
+        ],
+        "exposure_scale": [
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "temperature_scale": [
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ]
+      },
+      "fixed_parameters": [
+        "profile_seed"
+      ],
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "dead_pixel_rate": 0.0001,
+          "hot_pixel_rate": 0.0001,
+          "stuck_pixel_rate": 0.0001,
+          "row_defect_rate": 0.0,
+          "column_defect_rate": 0.0,
+          "hot_pixel_intensity": 0.5,
+          "dark_current_strength": 0.0,
+          "exposure_scale": 1.0,
+          "temperature_scale": 1.0,
+          "profile_seed": 20260725
+        },
+        "end_parameters": {
+          "dead_pixel_rate": 0.3,
+          "hot_pixel_rate": 0.3,
+          "stuck_pixel_rate": 0.2,
+          "row_defect_rate": 0.18,
+          "column_defect_rate": 0.18,
+          "hot_pixel_intensity": 1.0,
+          "dark_current_strength": 120.0,
+          "exposure_scale": 2.0,
+          "temperature_scale": 2.0,
+          "profile_seed": 20260725
+        },
+        "interpolation": {
+          "dead_pixel_rate": "logarithmic",
+          "hot_pixel_rate": "logarithmic",
+          "stuck_pixel_rate": "logarithmic",
+          "row_defect_rate": "linear",
+          "column_defect_rate": "linear",
+          "hot_pixel_intensity": "linear",
+          "dark_current_strength": "linear",
+          "exposure_scale": "linear",
+          "temperature_scale": "linear",
+          "profile_seed": "fixed"
+        }
+      }
+    },
+    "fog": {
+      "enabled": true,
+      "baseline": {
+        "transmission": 0.65,
+        "atmospheric_light": [
+          245,
+          247,
+          250
+        ],
+        "variation_scale_px": 100.0,
+        "variation_strength": 0.12,
+        "blur_sigma_px": 0.5,
+        "depth_map": null
+      },
+      "sweeps": {
+        "transmission": [
+          1.0,
+          0.9,
+          0.75,
+          0.55,
+          0.35,
+          0.2,
+          0.1,
+          0.03,
+          0.01
+        ],
+        "atmospheric_light": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            245,
+            247,
+            250
+          ],
+          [
+            235,
+            240,
+            245
+          ],
+          [
+            225,
+            235,
+            240
+          ],
+          [
+            210,
+            220,
+            230
+          ]
+        ],
+        "variation_scale_px": [
+          25.0,
+          50.0,
+          100.0,
+          200.0,
+          400.0
+        ],
+        "variation_strength": [
+          0.0,
+          0.05,
+          0.12,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "blur_sigma_px": [
+          0.0,
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          12.0
+        ]
+      },
+      "fixed_parameters": [
+        "depth_map"
+      ],
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "transmission": 1.0,
+          "atmospheric_light": [
+            245,
+            247,
+            250
+          ],
+          "variation_scale_px": 200.0,
+          "variation_strength": 0.0,
+          "blur_sigma_px": 0.0,
+          "depth_map": null
+        },
+        "end_parameters": {
+          "transmission": 0.01,
+          "atmospheric_light": [
+            245,
+            247,
+            250
+          ],
+          "variation_scale_px": 20.0,
+          "variation_strength": 0.4,
+          "blur_sigma_px": 12.0,
+          "depth_map": null
+        },
+        "interpolation": {
+          "transmission": "logarithmic",
+          "atmospheric_light": "fixed",
+          "variation_scale_px": "logarithmic",
+          "variation_strength": "linear",
+          "blur_sigma_px": "linear",
+          "depth_map": "fixed"
+        }
+      }
+    },
+    "wet_lens_contamination": {
+      "enabled": true,
+      "baseline": {
+        "droplet_count": 20,
+        "droplet_radius_range_px": [
+          8.0,
+          35.0
+        ],
+        "refraction_strength_px": 6.0,
+        "droplet_blur_sigma_px": 2.5,
+        "edge_darkening": 0.15,
+        "highlight_strength": 0.25,
+        "streak_probability": 0.1,
+        "streak_length_range_px": [
+          20.0,
+          100.0
+        ],
+        "haze_opacity": 0.05
+      },
+      "sweeps": {
+        "droplet_count": [
+          1,
+          3,
+          8,
+          15,
+          25,
+          40,
+          60,
+          80
+        ],
+        "droplet_radius_range_px": [
+          [
+            3.0,
+            8.0
+          ],
+          [
+            5.0,
+            15.0
+          ],
+          [
+            8.0,
+            25.0
+          ],
+          [
+            12.0,
+            40.0
+          ],
+          [
+            16.0,
+            60.0
+          ],
+          [
+            20.0,
+            90.0
+          ]
+        ],
+        "refraction_strength_px": [
+          0.5,
+          1.0,
+          3.0,
+          6.0,
+          10.0,
+          16.0,
+          25.0
+        ],
+        "droplet_blur_sigma_px": [
+          0.2,
+          0.5,
+          1.0,
+          2.5,
+          5.0,
+          8.0,
+          10.0
+        ],
+        "edge_darkening": [
+          0.0,
+          0.05,
+          0.15,
+          0.3,
+          0.45,
+          0.55
+        ],
+        "highlight_strength": [
+          0.0,
+          0.1,
+          0.25,
+          0.45,
+          0.65,
+          0.8
+        ],
+        "streak_probability": [
+          0.0,
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          0.75
+        ],
+        "streak_length_range_px": [
+          [
+            5.0,
+            20.0
+          ],
+          [
+            10.0,
+            40.0
+          ],
+          [
+            20.0,
+            100.0
+          ],
+          [
+            40.0,
+            160.0
+          ],
+          [
+            80.0,
+            300.0
+          ]
+        ],
+        "haze_opacity": [
+          0.0,
+          0.03,
+          0.08,
+          0.15,
+          0.3,
+          0.45,
+          0.55
+        ]
+      },
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "droplet_count": 1,
+          "droplet_radius_range_px": [
+            3.0,
+            8.0
+          ],
+          "refraction_strength_px": 0.5,
+          "droplet_blur_sigma_px": 0.2,
+          "edge_darkening": 0.02,
+          "highlight_strength": 0.05,
+          "streak_probability": 0.0,
+          "streak_length_range_px": [
+            5.0,
+            20.0
+          ],
+          "haze_opacity": 0.0
+        },
+        "end_parameters": {
+          "droplet_count": 80,
+          "droplet_radius_range_px": [
+            20.0,
+            90.0
+          ],
+          "refraction_strength_px": 25.0,
+          "droplet_blur_sigma_px": 10.0,
+          "edge_darkening": 0.55,
+          "highlight_strength": 0.8,
+          "streak_probability": 0.75,
+          "streak_length_range_px": [
+            80.0,
+            300.0
+          ],
+          "haze_opacity": 0.55
+        },
+        "interpolation": {
+          "droplet_count": "logarithmic",
+          "droplet_radius_range_px": "logarithmic",
+          "refraction_strength_px": "logarithmic",
+          "droplet_blur_sigma_px": "logarithmic",
+          "edge_darkening": "linear",
+          "highlight_strength": "linear",
+          "streak_probability": "linear",
+          "streak_length_range_px": "linear",
+          "haze_opacity": "linear"
+        }
+      }
+    },
+    "jpeg_compression": {
+      "enabled": true,
+      "baseline": {
+        "quality": 30,
+        "chroma_subsampling": 2
+      },
+      "sweeps": {
+        "quality": [
+          95,
+          75,
+          50,
+          30,
+          15,
+          7,
+          3,
+          1
+        ],
+        "chroma_subsampling": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sweep_order_note": "Lower quality produces stronger compression.",
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "quality": 95,
+          "chroma_subsampling": 2
+        },
+        "end_parameters": {
+          "quality": 1,
+          "chroma_subsampling": 2
+        },
+        "interpolation": {
+          "quality": "linear",
+          "chroma_subsampling": "fixed"
+        }
+      }
+    },
+    "pixelation": {
+      "enabled": true,
+      "baseline": {
+        "block_width_px": 12,
+        "block_height_px": null,
+        "downsample_filter": "box"
+      },
+      "sweeps": {
+        "block_width_px": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "block_height_px": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "downsample_filter": [
+          "nearest",
+          "box",
+          "bilinear"
+        ]
+      },
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "block_width_px": 1,
+          "block_height_px": 1,
+          "downsample_filter": "box"
+        },
+        "end_parameters": {
+          "block_width_px": 512,
+          "block_height_px": 512,
+          "downsample_filter": "box"
+        },
+        "interpolation": {
+          "block_width_px": "logarithmic",
+          "block_height_px": "logarithmic",
+          "downsample_filter": "fixed"
+        }
+      }
+    },
+    "color_quantization": {
+      "enabled": true,
+      "baseline": {
+        "red_levels": 32,
+        "green_levels": 32,
+        "blue_levels": 32,
+        "gamma": 2.2,
+        "dither_strength": 0.0
+      },
+      "sweeps": {
+        "red_levels": [
+          256,
+          128,
+          64,
+          32,
+          16,
+          8,
+          4,
+          2
+        ],
+        "green_levels": [
+          256,
+          128,
+          64,
+          32,
+          16,
+          8,
+          4,
+          3,
+          2
+        ],
+        "blue_levels": [
+          256,
+          128,
+          64,
+          32,
+          16,
+          8,
+          4,
+          2
+        ],
+        "gamma": [
+          1.0,
+          1.4,
+          1.8,
+          2.2,
+          2.6,
+          3.0
+        ],
+        "dither_strength": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "red_levels": 256,
+          "green_levels": 256,
+          "blue_levels": 256,
+          "gamma": 2.2,
+          "dither_strength": 0.0
+        },
+        "end_parameters": {
+          "red_levels": 2,
+          "green_levels": 3,
+          "blue_levels": 2,
+          "gamma": 2.2,
+          "dither_strength": 0.0
+        },
+        "interpolation": {
+          "red_levels": "logarithmic",
+          "green_levels": "logarithmic",
+          "blue_levels": "logarithmic",
+          "gamma": "fixed",
+          "dither_strength": "fixed"
+        }
+      }
+    },
+    "chromatic_aberration": {
+      "enabled": true,
+      "baseline": {
+        "red_shift_px": [
+          2.0,
+          0.0
+        ],
+        "blue_shift_px": [
+          -2.0,
+          0.0
+        ],
+        "radial_coefficient": 0.0,
+        "optical_center": null,
+        "interpolation_order": 1,
+        "boundary_mode": "reflect"
+      },
+      "sweeps": {
+        "red_shift_px": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.0
+          ],
+          [
+            8.0,
+            0.0
+          ],
+          [
+            16.0,
+            4.0
+          ],
+          [
+            32.0,
+            8.0
+          ],
+          [
+            64.0,
+            16.0
+          ],
+          [
+            150.0,
+            60.0
+          ]
+        ],
+        "blue_shift_px": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -2.0,
+            0.0
+          ],
+          [
+            -4.0,
+            0.0
+          ],
+          [
+            -8.0,
+            0.0
+          ],
+          [
+            -16.0,
+            -4.0
+          ],
+          [
+            -32.0,
+            -8.0
+          ],
+          [
+            -64.0,
+            -16.0
+          ],
+          [
+            -150.0,
+            -60.0
+          ]
+        ],
+        "radial_coefficient": [
+          0.0,
+          0.01,
+          0.025,
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.8
+        ]
+      },
+      "fixed_parameters": [
+        "optical_center",
+        "interpolation_order",
+        "boundary_mode"
+      ],
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "red_shift_px": [
+            0.0,
+            0.0
+          ],
+          "blue_shift_px": [
+            0.0,
+            0.0
+          ],
+          "radial_coefficient": 0.0,
+          "optical_center": null,
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "end_parameters": {
+          "red_shift_px": [
+            150.0,
+            60.0
+          ],
+          "blue_shift_px": [
+            -150.0,
+            -60.0
+          ],
+          "radial_coefficient": 0.8,
+          "optical_center": null,
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "interpolation": {
+          "red_shift_px": "linear",
+          "blue_shift_px": "linear",
+          "radial_coefficient": "linear",
+          "optical_center": "fixed",
+          "interpolation_order": "fixed",
+          "boundary_mode": "fixed"
+        }
+      }
+    },
+    "elastic_transform": {
+      "enabled": true,
+      "baseline": {
+        "displacement_std_px": 8.0,
+        "smoothness_sigma_px": 20.0,
+        "interpolation_order": 1,
+        "boundary_mode": "reflect"
+      },
+      "sweeps": {
+        "displacement_std_px": [
+          1.0,
+          3.0,
+          8.0,
+          16.0,
+          32.0,
+          60.0,
+          100.0,
+          150.0
+        ],
+        "smoothness_sigma_px": [
+          3.0,
+          5.0,
+          8.0,
+          20.0,
+          40.0,
+          80.0,
+          120.0
+        ]
+      },
+      "fixed_parameters": [
+        "interpolation_order",
+        "boundary_mode"
+      ],
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "displacement_std_px": 0.0,
+          "smoothness_sigma_px": 80.0,
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "end_parameters": {
+          "displacement_std_px": 150.0,
+          "smoothness_sigma_px": 5.0,
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "interpolation": {
+          "displacement_std_px": "linear",
+          "smoothness_sigma_px": "logarithmic",
+          "interpolation_order": "fixed",
+          "boundary_mode": "fixed"
+        }
+      }
+    },
+    "ripple_distortion": {
+      "enabled": true,
+      "baseline": {
+        "amplitude_x_px": 8.0,
+        "amplitude_y_px": 8.0,
+        "wavelength_x_px": 80.0,
+        "wavelength_y_px": 80.0,
+        "phase_x_rad": 0.0,
+        "phase_y_rad": 0.0,
+        "interpolation_order": 1,
+        "boundary_mode": "reflect"
+      },
+      "sweeps": {
+        "amplitude_x_px": [
+          0.0,
+          2.0,
+          5.0,
+          10.0,
+          20.0,
+          40.0,
+          80.0,
+          150.0
+        ],
+        "amplitude_y_px": [
+          0.0,
+          2.0,
+          5.0,
+          10.0,
+          20.0,
+          40.0,
+          80.0,
+          150.0
+        ],
+        "wavelength_x_px": [
+          10.0,
+          20.0,
+          40.0,
+          80.0,
+          160.0,
+          320.0
+        ],
+        "wavelength_y_px": [
+          10.0,
+          20.0,
+          40.0,
+          80.0,
+          160.0,
+          320.0
+        ],
+        "phase_x_rad": [
+          0.0,
+          0.785398,
+          1.570796,
+          3.141593,
+          4.712389
+        ],
+        "phase_y_rad": [
+          0.0,
+          0.785398,
+          1.570796,
+          3.141593,
+          4.712389
+        ]
+      },
+      "fixed_parameters": [
+        "interpolation_order",
+        "boundary_mode"
+      ],
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "amplitude_x_px": 0.0,
+          "amplitude_y_px": 0.0,
+          "wavelength_x_px": 200.0,
+          "wavelength_y_px": 200.0,
+          "phase_x_rad": 0.0,
+          "phase_y_rad": 0.0,
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "end_parameters": {
+          "amplitude_x_px": 150.0,
+          "amplitude_y_px": 150.0,
+          "wavelength_x_px": 10.0,
+          "wavelength_y_px": 10.0,
+          "phase_x_rad": 0.0,
+          "phase_y_rad": 0.0,
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "interpolation": {
+          "amplitude_x_px": "linear",
+          "amplitude_y_px": "linear",
+          "wavelength_x_px": "logarithmic",
+          "wavelength_y_px": "logarithmic",
+          "phase_x_rad": "fixed",
+          "phase_y_rad": "fixed",
+          "interpolation_order": "fixed",
+          "boundary_mode": "fixed"
+        }
+      }
+    },
+    "rolling_shutter": {
+      "enabled": true,
+      "baseline": {
+        "linear_skew_px": 10.0,
+        "wobble_amplitude_px": 8.0,
+        "wobble_cycles": 2.0,
+        "phase_rad": 0.0,
+        "readout_axis": "vertical",
+        "interpolation_order": 1,
+        "boundary_mode": "reflect"
+      },
+      "sweeps": {
+        "linear_skew_px": [
+          -250.0,
+          -100.0,
+          -30.0,
+          -10.0,
+          0.0,
+          10.0,
+          30.0,
+          100.0,
+          250.0
+        ],
+        "wobble_amplitude_px": [
+          0.0,
+          3.0,
+          8.0,
+          16.0,
+          32.0,
+          60.0,
+          100.0,
+          150.0
+        ],
+        "wobble_cycles": [
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          12.0
+        ],
+        "phase_rad": [
+          0.0,
+          0.785398,
+          1.570796,
+          3.141593,
+          4.712389
+        ],
+        "readout_axis": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "fixed_parameters": [
+        "interpolation_order",
+        "boundary_mode"
+      ],
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "linear_skew_px": 0.0,
+          "wobble_amplitude_px": 0.0,
+          "wobble_cycles": 1.0,
+          "phase_rad": 0.0,
+          "readout_axis": "vertical",
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "end_parameters": {
+          "linear_skew_px": 250.0,
+          "wobble_amplitude_px": 150.0,
+          "wobble_cycles": 10.0,
+          "phase_rad": 0.0,
+          "readout_axis": "vertical",
+          "interpolation_order": 1,
+          "boundary_mode": "reflect"
+        },
+        "interpolation": {
+          "linear_skew_px": "linear",
+          "wobble_amplitude_px": "linear",
+          "wobble_cycles": "linear",
+          "phase_rad": "fixed",
+          "readout_axis": "fixed",
+          "interpolation_order": "fixed",
+          "boundary_mode": "fixed"
+        }
+      }
+    },
+    "codec_packet_loss": {
+      "enabled": true,
+      "baseline": {
+        "macroblock_size": 16,
+        "packet_loss_rate": 0.1,
+        "blocks_per_packet": 8,
+        "burst_length": 2,
+        "channel_mode": "all",
+        "concealment_mode": "neighbor",
+        "scan_order": "raster"
+      },
+      "sweeps": {
+        "macroblock_size": [
+          8,
+          16,
+          32
+        ],
+        "packet_loss_rate": [
+          0.0,
+          0.01,
+          0.03,
+          0.08,
+          0.15,
+          0.3,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "blocks_per_packet": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "burst_length": [
+          1,
+          2,
+          3,
+          5,
+          8,
+          12
+        ],
+        "channel_mode": [
+          "all",
+          "luma",
+          "chroma"
+        ],
+        "concealment_mode": [
+          "neighbor",
+          "previous",
+          "gray",
+          "black"
+        ],
+        "scan_order": [
+          "raster",
+          "column"
+        ]
+      },
+      "destruction_gif": {
+        "enabled": true,
+        "frame_count": 40,
+        "frame_duration_ms": 100,
+        "start_parameters": {
+          "macroblock_size": 16,
+          "packet_loss_rate": 0.001,
+          "blocks_per_packet": 8,
+          "burst_length": 1,
+          "channel_mode": "all",
+          "concealment_mode": "neighbor",
+          "scan_order": "raster"
+        },
+        "end_parameters": {
+          "macroblock_size": 16,
+          "packet_loss_rate": 0.9,
+          "blocks_per_packet": 8,
+          "burst_length": 12,
+          "channel_mode": "all",
+          "concealment_mode": "neighbor",
+          "scan_order": "raster"
+        },
+        "interpolation": {
+          "macroblock_size": "fixed",
+          "packet_loss_rate": "logarithmic",
+          "blocks_per_packet": "fixed",
+          "burst_length": "linear",
+          "channel_mode": "fixed",
+          "concealment_mode": "fixed",
+          "scan_order": "fixed"
+        }
+      }
+    }
+  }
+}

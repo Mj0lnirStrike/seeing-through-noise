@@ -1,0 +1,11 @@
+numpy
+pandas
+pyarrow
+Pillow
+scipy
+matplotlib
+seaborn
+scikit-learn
+torch
+torchvision
+jupyterlab

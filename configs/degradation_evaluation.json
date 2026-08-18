@@ -1,0 +1,95 @@
+{
+  "experiment": {
+    "name": "cifar10_degradation_evaluation",
+    "configuration_version": "1.0.0",
+    "description": "Stream deterministic image degradations through three fine-tuned CIFAR-10 models and retain complete prediction outputs.",
+    "parameter_configuration": "configs/degradation_parameters.json",
+    "input_directory": "data/split/test",
+    "output_directory": "results/degradation_evaluation"
+  },
+  "models": [
+    {
+      "model_id": "resnet18",
+      "architecture": "resnet18",
+      "checkpoint": "models/resnet18/resnet18_cifar10.pth",
+      "enabled": true
+    },
+    {
+      "model_id": "mobilenet_v3_large",
+      "architecture": "mobilenet_v3_large",
+      "checkpoint": "models/mobilenet_v3_large/mobilenet_v3_large_cifar10.pth",
+      "enabled": true
+    },
+    {
+      "model_id": "efficientnet_b0",
+      "architecture": "efficientnet_b0",
+      "checkpoint": "models/efficientnet_b0/efficientnet_b0_cifar10.pth",
+      "enabled": true
+    }
+  ],
+  "preprocessing": {
+    "image_size": [
+      224,
+      224
+    ],
+    "resize_filter": "bilinear",
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "conditions": {
+    "include_clean_baseline": true,
+    "enabled_degradations": "all",
+    "severity_groups": [
+      {
+        "name": "minimal",
+        "start_fraction": 0.0,
+        "end_fraction": 0.08,
+        "representative_fraction": 0.04
+      },
+      {
+        "name": "mild",
+        "start_fraction": 0.08,
+        "end_fraction": 0.22,
+        "representative_fraction": 0.15
+      },
+      {
+        "name": "moderate",
+        "start_fraction": 0.22,
+        "end_fraction": 0.45,
+        "representative_fraction": 0.335
+      },
+      {
+        "name": "severe",
+        "start_fraction": 0.45,
+        "end_fraction": 0.72,
+        "representative_fraction": 0.585
+      },
+      {
+        "name": "extreme",
+        "start_fraction": 0.72,
+        "end_fraction": 1.0,
+        "representative_fraction": 0.86
+      }
+    ]
+  },
+  "execution": {
+    "device": "auto",
+    "batch_size": 128,
+    "limit_per_class": null,
+    "resume": true,
+    "continue_after_error": false,
+    "seed_namespace": "seeing_without_seeing_evaluation_v1"
+  },
+  "predictions": {
+    "compression": "zstd",
+    "save_top_k": 3
+  }
+}
