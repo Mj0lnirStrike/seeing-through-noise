@@ -75,12 +75,6 @@ EfficientNet-B0 is the strongest model on clean images, but it is not the strong
   >
 </p>
 
-| Model | Clean accuracy | Mean robustness AUC |
-|---|---:|---:|
-| EfficientNet-B0 | **97.08%** | 48.03 |
-| MobileNetV3-Large | 95.93% | 48.32 |
-| ResNet18 | 96.47% | **51.36** |
-
 ResNet18 gives up about 0.6 percentage points of clean accuracy relative to EfficientNet-B0, yet finishes **3.33 robustness-AUC points higher** across the full degradation suite. A paired image-level bootstrap places that difference at **3.12 to 3.54 points** with 95% confidence. ResNet18 also exceeds MobileNetV3-Large by **3.04 points** with a 95% interval of **2.81 to 3.28**.
 
 So the clean leaderboard is not the robustness leaderboard.
